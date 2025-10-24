@@ -1,26 +1,30 @@
-import React, {useContext} from 'react'
+import React, { useContext } from 'react'
 import { GlobalContext } from '../context/GlobalState'
 
 const IngresosEgresos = () => {
   const { movimientos } = useContext(GlobalContext);
 
-  // Filtramos los ingresos y egresos
-  const ingresos = movimientos.filter(movimiento => movimiento.importe > 0);
-  const egresos = movimientos.filter(movimiento => movimiento.importe < 0);
+  const importes = movimientos.map(movimiento => movimiento.importe);                   // Creamos un array con solo los importes de los movimientos 
 
-  // Calculamos el total de ingresos y egresos
-  const totalIngresos = ingresos.reduce((acc, movimiento) => acc + movimiento.importe, 0).toFixed(2);
-  const totalEgresos = egresos.reduce((acc, movimiento) => acc + movimiento.importe, 0).toFixed(2);
+  // Obtenemos el total de ingresos y egresos por separado, filtrando los importes
+  const ingresos = importes
+    .filter(importe => importe > 0)                                                     // Ingresos son los movimientos con importe positivo
+    .reduce((acc, item) => (acc += item), 0).toFixed(2);                                // Sumamos los importes positivos, dejamos dos decimales
 
+  const egresos = importes
+    .filter(importe => importe < 0)                                                     // Egresos son los movimientos con importe negativo
+    .reduce((acc, item) => (acc += item), 0).toFixed(2);                                // Sumamos los importes negativos, dejamos dos decimales
+
+  // Contenido que aparecerá en el componente IngresosEgresos de la página principal
   return (
     <div className="inc-exp-container">
       <div>
         <h4>Ingresos</h4>
-        <p className="money plus">{totalIngresos < 0 ? "-" : "+"}${Math.abs(totalIngresos).toFixed(2)}</p>
+        <p className="money plus">+${ingresos}</p>
       </div>
       <div>
         <h4>Egresos</h4>
-        <p className="money minus">{totalEgresos < 0 ? "-" : "+"}${Math.abs(totalEgresos).toFixed(2)}</p>
+        <p className="money minus">-${Math.abs(egresos)}</p>
       </div>
     </div>
   )

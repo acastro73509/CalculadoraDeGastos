@@ -10,7 +10,7 @@ const AppReducer =  (state, action) => {
             return {
                 ...state,                                                                                   // Mantener el estado actual usando el operador spread
                 loading: false,
-                movimientos: state.movimientos.filter(movimiento => movimiento.id !== action.payload)       // Filtrar el movimiento que se va a eliminar, este viene en el payload
+                movimientos: state.movimientos.filter(movimiento => movimiento._id !== action.payload)      // Filtrar el movimiento que se va a eliminar, este viene en el payload
             }
         case "ADD_MOVIMIENTO":
             return {

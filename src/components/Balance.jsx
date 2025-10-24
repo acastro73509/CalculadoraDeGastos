@@ -10,9 +10,10 @@ const Balance = () => {
   console.log(importes);
   
   // Calculamos el saldo total sumando todos los importes de los movimientos, eso se hace con el método reduce de los arrays
-  const total = importes.reduce((acumulador, importe) => acumulador + importe, 0).toFixed(2);     
+  const total = importes.reduce((acc, item) => (acc += item, 0), 0).toFixed(2);
 
-  return (
+  // Contenido que aparecerá en el componente Balance del la página principal
+  return (                                                // Retornamos el saldo total formateado con dos decimales
     <>
       <h4>Tu Saldo</h4>
       <h1>${total}</h1>

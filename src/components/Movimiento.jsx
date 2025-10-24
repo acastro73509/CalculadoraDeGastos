@@ -5,7 +5,6 @@ const Movimiento = ({ movimiento }) => {
 
   const { deleteMovimiento } = useContext(GlobalContext);
 
-
   return (
     <li className={movimiento.importe < 0 ? "minus" : "plus"}>
       {movimiento.descripcion} <span>{movimiento.importe < 0 ? "-" : "+"}${Math.abs(movimiento.importe).toFixed(2)}</span>

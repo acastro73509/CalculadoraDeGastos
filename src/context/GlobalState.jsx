@@ -28,64 +28,55 @@ export const GlobalProvider = ({ children }) => {
 
     // useEffect para cargar los movimientos desde la API al montar el componente
     useEffect(() => {
-        const fetchMovimientos = async () => {
-            getMovimientos();
-        };
-
-        fetchMovimientos();
+        getMovimientos();
     }, []);
 
     // Acciones
 
     // Función para obtener los movimientos de la base de datos y que sea asíncrona, usamos el dispatch para enviar la acción al reducer
-    const getMovimientos = async () => {
+    async function getMovimientos() {
         try {
             const response = await fetch(`${API_URL}`, {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json"
-                }
+                method: "GET"
             });
+
             const data = await response.json();
 
-            dispatch({ 
-                type: "GET_MOVIMIENTOS", 
-                payload: data 
+            dispatch({
+                type: "GET_MOVIMIENTOS",
+                payload: data
             });
 
         } catch (error) {
-            dispatch({ 
-                type: "MOVIMIENTO_ERROR", 
-                payload: error.message 
+            dispatch({
+                type: "MOVIMIENTO_ERROR",
+                payload: error.message
             });
         }
     };
 
     // Función para eliminar un movimiento de la base de datos y que sea asíncrona, usamos el dispatch para enviar la acción al reducer
-    const deleteMovimiento = async (id) => {
+    async function deleteMovimiento(id) {
         try {
             await fetch(`${API_URL}/${id}`, {
-                method: "DELETE",
-                headers: {
-                    "Content-Type": "application/json"
-                }   
+                method: "DELETE"
             });
 
-            dispatch({ 
-                type: "DELETE_MOVIMIENTO", 
-                payload: id 
+            dispatch({
+                type: "DELETE_MOVIMIENTO",
+                payload: id
             });
 
         } catch (error) {
-            dispatch({ 
-                type: "MOVIMIENTO_ERROR", 
-                payload: error.message 
+            dispatch({
+                type: "MOVIMIENTO_ERROR",
+                payload: error.message
             });
         }
     };
 
     // Función para agregar un movimiento de la base de datos y que sea asíncrona, usamos el dispatch para enviar la acción al reducer
-    const addMovimiento = async (movimiento) => {
+    async function addMovimiento(movimiento) {
         try {
             const response = await fetch(`${API_URL}`, {
                 method: "POST",
@@ -94,11 +85,12 @@ export const GlobalProvider = ({ children }) => {
                 },
                 body: JSON.stringify(movimiento)
             });
+
             const data = await response.json();
 
-            dispatch({ 
-                type: "ADD_MOVIMIENTO", 
-                payload: data 
+            dispatch({
+                type: "ADD_MOVIMIENTO",
+                payload: data
             });
 
         } catch (error) {
@@ -113,7 +105,6 @@ export const GlobalProvider = ({ children }) => {
         movimientos: state.movimientos,
         loading: state.loading,
         error: state.error,
-        getMovimientos,
         deleteMovimiento,
         addMovimiento
     }}>

@@ -3,8 +3,9 @@ import { GlobalContext } from '../context/GlobalState'
 import Movimiento from './Movimiento'
 
 const MovimientosLista = () => {
+
   const { movimientos } = useContext(GlobalContext);
-  console.log(movimientos);
+
   return (
     <>
       <h3>Movimientos</h3>
@@ -16,6 +17,5 @@ const MovimientosLista = () => {
     </>
   )
 }
-
 
 export default MovimientosLista
