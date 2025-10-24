@@ -10,7 +10,7 @@ const MovimientosLista = () => {
       <h3>Movimientos</h3>
       <ul className="list">
         {movimientos.map(movimiento => (
-          <Movimiento key={movimiento.id} movimiento={movimiento} />
+          <Movimiento key={movimiento._id} movimiento={movimiento} />
         ))}
       </ul>
     </>
